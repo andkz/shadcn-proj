@@ -1,20 +1,55 @@
-import { Button } from "@/components/ui/button"
+import { Faq } from "@/components/ui/sections/faq"
+import { Testimonials } from "@/components/ui/sections/Testimonials"
+import { CarouselTestimonials } from "@/components/ui/sections/CarouselTestimonials"
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+} from "@/components/ui/attachment"
+import { DownloadIcon, FileTextIcon, Trash2Icon } from "lucide-react"
 
 export function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <Faq />
+      <Testimonials />
+      <CarouselTestimonials />
+      <section
+        aria-labelledby="attachments-heading"
+        className="mx-auto w-full max-w-5xl px-6 pb-16"
+      >
+        <h2
+          id="attachments-heading"
+          className="mb-6 text-2xl font-semibold tracking-tight"
+        >
+          Załączniki
+        </h2>
+        <AttachmentGroup>
+          <Attachment>
+            <AttachmentMedia>
+              <FileTextIcon />
+            </AttachmentMedia>
+            <AttachmentContent>
+              <AttachmentTitle>raport-pdf.pdf</AttachmentTitle>
+              <AttachmentDescription>PDF · 2,4 MB</AttachmentDescription>
+            </AttachmentContent>
+            <AttachmentActions>
+              <AttachmentAction aria-label="Pobierz raport">
+                <DownloadIcon />
+              </AttachmentAction>
+              <AttachmentAction aria-label="Usuń raport">
+                <Trash2Icon />
+              </AttachmentAction>
+            </AttachmentActions>
+          </Attachment>
+        </AttachmentGroup>
+      </section>
+    </>
   )
 }
 
