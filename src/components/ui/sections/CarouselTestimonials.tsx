@@ -54,7 +54,10 @@ export function CarouselTestimonials() {
       <Carousel opts={{ align: "start", loop: true }}>
         <CarouselContent>
           {testimonials.map((testimonial, index) => (
-            <CarouselItem key={`${testimonial.name}-${index}`} className="sm:basis-1/2">
+            <CarouselItem
+              key={`${testimonial.name}-${index}`}
+              className="sm:basis-1/2"
+            >
               <Card className="h-full rounded-2xl bg-muted/50 py-7 ring-0">
                 <CardHeader>
                   <CardTitle>{testimonial.name}</CardTitle>
